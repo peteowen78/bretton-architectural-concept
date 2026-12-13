@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bretton Architectural: can people find you online? (website check)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#F4F6F3; --card:#FFFFFF; --ink:#17201B; --soft:#55615A; --line:#DCE2DD;
+    --good:#1F6B45; --good-bg:#E3F0E8; --fix:#B4381B; --fix-bg:#F8E6E0; --r:10px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .bar{background:var(--ink);color:#fff;font-size:14px;padding:10px 0}
+  .bar .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
+  header{padding:64px 0 40px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 20px;max-width:15ch}
+  .lede{font-size:21px;color:var(--soft);max-width:56ch;margin:0}
+  .score{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 32px;margin:8px 0 56px}
+  .score b{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.04em}
+  .score b span{color:var(--soft);font-size:34px;letter-spacing:0}
+  .score p{margin:0;max-width:44ch}
+  h2{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0 0 8px}
+  .sub{color:var(--soft);margin:0 0 28px;max-width:60ch}
+  .big{background:var(--ink);color:#fff;border-radius:var(--r);padding:36px 36px 32px;margin:0 0 56px}
+  .big h2{font-size:34px;max-width:20ch;margin-bottom:16px}
+  .big p{max-width:58ch;margin:0 0 14px;color:#E4EAE6}
+  .big p:last-child{margin-bottom:0}
+  .big strong{color:#fff}
+  .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  .tag.fix{background:var(--fix-bg);color:var(--fix)}
+  .tag.good{background:var(--good-bg);color:var(--good)}
+  .big .tag{background:#fff;color:var(--fix)}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 30px;margin:0 0 16px}
+  .item h3{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .item p{margin:0 0 10px;max-width:62ch}
+  .item p:last-child{margin-bottom:0}
+  .item .how{color:var(--good);font-weight:500}
+  .goods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 56px}
+  .goods .item{margin:0}
+  .goods h3{font-size:19px}
+  .goods p{font-size:16px;color:var(--soft)}
+  section{margin:0 0 56px}
+  .next{border-top:2px solid var(--ink);padding-top:28px}
+  .next p{max-width:60ch}
+  footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:15px;color:var(--soft)}
+  footer p{margin:0 0 8px;max-width:70ch}
+  @media (max-width:700px){
+    body{font-size:17px}
+    header{padding:40px 0 28px}
+    .score{grid-template-columns:1fr;gap:10px;padding:24px}
+    .big{padding:28px 24px}
+    .item{padding:22px 22px}
+    .goods{grid-template-columns:1fr}
+  }
+  .pod{height:13px;width:auto;vertical-align:-1px;margin-right:9px}
+  .by{display:inline-flex;align-items:center}
+  footer .pod{height:15px;color:var(--ink)}
+  footer .by{display:inline}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:var(--r);padding:13px 22px;margin-top:6px}
+  .btn:hover{background:#2B3A32}
+  .bar a{text-decoration:none}
+  .bar a:hover{text-decoration:underline}
+  .ai{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px 32px 24px}
+  .airows{display:grid;gap:0;margin:0 0 18px}
+  .airow{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+  .airow .tag{justify-self:start;align-self:start;margin:2px 0 0;line-height:1.5}
+  .airow h3{font-size:18px;margin:0 0 4px}
+  .airow p{margin:0;font-size:16px;color:var(--soft);max-width:60ch}
+  .aisub{font-size:15px;color:var(--soft);max-width:62ch;margin:0 0 10px}
+  @media (max-width:700px){.ai{padding:24px 20px 16px}.airow{grid-template-columns:1fr;gap:6px}}
+  @media (min-width:701px){.goods.two{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap"><a class="by" href="index.html"><svg class="pod" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg>Prepared for you by Pete Owen Design</a><span>Website check, 11 December 2026</span></div></div>
+
+<div class="wrap">
+
+<header>
+  <h1>Can people find Bretton Architectural online?</h1>
+  <p class="lede">We looked at your website the way Google, an AI assistant and a first-time visitor do. Here is what we found, in plain English, with no jargon.</p>
+</header>
+
+<div class="score">
+  <b>4<span> of 10</span></b>
+  <p><strong>Your site passes 4 of the 10 basic checks.</strong> The buildings on it speak for themselves, so the website is underselling the firm. All six gaps are fixable.</p>
+</div>
+
+<div class="big">
+  <span class="tag">The one that matters most</span>
+  <h2>Your website stopped the clock in 2018.</h2>
+  <p>The About page says <strong>"Today in 2018, we offer a full-service manufacture and installation service"</strong>. The foot of every page is dated 2018, and the newest project with a date on it is from March 2018.</p>
+  <p>The site also cannot agree how old you are. Google is told "over 20 years", the home page says "over 25 years", and you launched in 1993, which makes it 33.</p>
+  <p>Companies House shows a busy, active company. But an estimator at a national contractor who looks you up before sending drawings for a £1m package sees a firm that appears to have gone quiet eight years ago. The work you have done since is the best thing you could show them, and none of it is there.</p>
+</div>
+
+<section>
+  <h2>Six smaller things to fix</h2>
+  <p class="sub">None of these is hard. Together they decide how you look to a buyer checking you out, in search results and when someone passes your link on.</p>
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>Browsers mark the site "Not secure"</h3>
+    <p>Your site has no padlock. If someone types the secure version of your address, they get a full-page warning, because the security certificate on the server belongs to your hosting company and not to you. It also means anything typed into your contact form travels unprotected.</p>
+    <p class="how">A new site would have its own certificate, renewed automatically, with the padlock on every page.</p>
+  </div>
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>Shared links show no photograph</h3>
+    <p>When a contracts manager forwards your link in an email, Teams or WhatsApp, no picture or description comes with it. You have photographs of the Liverpool Life Sciences Accelerator and Edge Hill University that would do the selling for you.</p>
+    <p class="how">A new site would attach the right building and a one-line description to every page that gets shared.</p>
+  </div>
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>The main headings do not say what you do</h3>
+    <p>Search engines read a page's main heading to work out what it is about. Your home page has four, and they read "Get in touch to discuss your project", "Our latest projects", "Our expertise" and "Our clients". None of them mentions aluminium, windows, curtain walling or Chester.</p>
+    <p class="how">A new site would have one main heading per page that says it plainly: aluminium windows, doors and curtain walling, designed, made and installed from Bretton.</p>
+  </div>
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>15 of the 25 pictures on your home page have no description</h3>
+    <p>Each picture can carry a short written description. It helps your buildings appear in image searches and is read aloud to visitors who cannot see the screen. The ten that have one give only the project name, and the eight client logos have none, so nothing tells a search engine you have worked for Willmott Dixon, Vinci or Morgan Sindall.</p>
+    <p class="how">A new site would describe every photograph: the building, the place, and the system you fitted.</p>
+  </div>
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>Google is not told the basics about the business</h3>
+    <p>Websites can hand Google a small fact sheet: what you are, where you are, the area you cover, your phone number. Yours has none, so Google has to work it out from the page. Your address is also written two ways, "Broughton Mills Road, Bretton" in one place and "Chester Rd, Chester" in another.</p>
+    <p class="how">A new site would include that fact sheet, with one address and one phone number used everywhere.</p>
+  </div>
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>There is no map of the site for search engines</h3>
+    <p>Search engines look for a simple list of a site's pages so they do not miss any. Yours does not have one, so your nine project pages rely on being stumbled across. Your logo is also loaded from a bare server number instead of from your own address, which is most likely left over from when the site was first set up.</p>
+    <p class="how">A new site would list every page for search engines, and add each new project to the list as it is published.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What is already working</h2>
+  <p class="sub">Four things your current site gets right.</p>
+  <div class="goods two">
+    <div class="item"><span class="tag good">Working</span><h3>Google is allowed in</h3><p>Nothing on the site tells search engines to stay away. Google and Bing both get straight through.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>A clear page title</h3><p>It names the firm and says you manufacture and install aluminium windows, though it still says "over 20 years".</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>A description for Google to show</h3><p>There is one. It is the same sentence on all fourteen pages, so each project could say more about itself.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>Set up for phones</h3><p>The page rearranges itself to fit a phone. The phone number cannot be tapped to call, though, and the text is small.</p></div>
+  </div>
+</section>
+
+<section class="ai">
+  <h2>Can AI assistants find you?</h2>
+  <p class="sub">More people now ask ChatGPT, Claude or Google's AI answers instead of searching. These tools read your website too. We checked four things they rely on. <strong>Your site passes 2 of 4.</strong></p>
+  <div class="airows">
+    <div class="airow no"><span class="tag fix">To fix</span><div><h3>AI assistants are allowed in</h3><p>When we visited your site under the names that Claude's and ChatGPT's readers use, the server refused us every time. The same visit under Google's name, or as an ordinary browser, was let in. This is most likely a blanket rule at your hosting company, not something you chose.</p></div></div>
+    <div class="airow yes"><span class="tag good">Working</span><div><h3>The words can be read without running the page</h3><p>All your text is there to be read straight away.</p></div></div>
+    <div class="airow yes"><span class="tag good">Working</span><div><h3>Your phone number and address are written out</h3><p>Both are on the home page as plain text, although the address appears in two versions.</p></div></div>
+    <div class="airow no"><span class="tag fix">To fix</span><div><h3>A summary file for AI tools</h3><p>There is none. It is a newer idea, a short plain-text summary of who you are for AI tools, and it takes about twenty minutes to write.</p></div></div>
+  </div>
+  <p class="aisub">At the moment an AI assistant asked who makes and installs curtain walling near Chester would most likely have to rely on directories and other people's pages, because it is turned away from yours.</p>
+  <p class="aisub">Nobody can make an AI recommend a business, and anyone who offers to is selling nothing. What a website can do is let these tools reach it, read it and get your facts right.</p>
+</section>
+
+<section class="next">
+  <h2>What we would do</h2>
+  <p>You have 33 years of work for some of the biggest names in construction, and a website that tells people the story ended in 2018. A new site would fix all six points above, be secure, and bring the projects up to date, with a quick way for an estimator to send you drawings.</p>
+  <p>We have sketched some ideas for what that site could look like.</p>
+  <p><a class="btn" href="index.html#designs">See the design ideas</a></p>
+</section>
+
+</div>
+
+<footer><div class="wrap">
+  <p><span class="by"><svg class="pod" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg>Prepared by Pete Owen Design</span> from what your website shows publicly. Nothing was changed on your site and no login was used.</p>
+  <p>How we checked: we loaded your fourteen pages as a search engine would and read what came back, on 11 December 2026. The AI check was made from one ordinary connection using each reader's published name, so their own visits may be treated differently. The company's status is from the public Companies House record. We could not see inside your website's settings, your hosting company's rules, or Google's own records for your site.</p>
+</div></footer>
+
+</body>
+</html>

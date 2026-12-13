@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bretton Architectural: In the Frame (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau:ital,wght@0,200;0,300;1,200;1,300&family=Ysabeau+Office:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F3EF;--ink:#12161C;--soft:#525A64;--night:#0A0F1A;--blue:#2769D4;--sky:#9DBDF2;--rule:#CFCDC6;--pad:clamp(22px,4.2vw,64px)}
+/* the font shorthand resets numeral style, so lining figures are forced everywhere */
+*{box-sizing:border-box;font-variant-numeric:lining-nums !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 18px/1.65 "Ysabeau Office",system-ui,sans-serif;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Ysabeau,"Ysabeau Office",sans-serif;font-weight:200;margin:0;line-height:.98;text-transform:uppercase;letter-spacing:.012em}
+h1 i,h2 i{display:block;text-transform:none;font-weight:200;letter-spacing:0}
+.tag{font:400 13px/1.4 "Ysabeau Office",sans-serif;letter-spacing:.24em;text-transform:uppercase;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+.pill{display:inline-block;text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:15px 30px;font:400 13px/1 "Ysabeau Office",sans-serif;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.pill:hover{background:#fff;color:var(--ink);border-color:#fff}
+.pill.dark:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* header, sits on the opening photograph */
+.head{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px var(--pad);color:#fff}
+.mark{text-decoration:none;font:300 22px/1 Ysabeau,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.mark span{display:block;font:400 11px/1 "Ysabeau Office",sans-serif;letter-spacing:.42em;margin-top:7px}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a{text-decoration:none;font:400 13px/1 "Ysabeau Office",sans-serif;letter-spacing:.24em;text-transform:uppercase;padding:10px 0}
+.nav a:not(.pill):hover{color:var(--sky)}
+.nav .pill{padding:13px 22px;letter-spacing:.14em}
+
+/* opening */
+.open{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--night);display:flex;align-items:flex-end}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 60%;animation:drift 16s ease-out both}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,26,.5) 0%,rgba(10,15,26,0) 26%,rgba(10,15,26,.34) 56%,rgba(10,15,26,.86) 100%)}
+@keyframes drift{from{transform:scale(1.09)}to{transform:scale(1)}}
+.open .say{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(34px,6vh,64px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.open h1{font-size:clamp(44px,8.3vw,128px)}
+.open h1 i{font-size:.74em;padding-left:.7em;margin-top:.06em}
+.open .tag{margin-bottom:22px}
+.open .go{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+/* statement */
+.state{padding:clamp(80px,13vw,180px) var(--pad) clamp(70px,10vw,140px)}
+.state h2{font-size:clamp(40px,7.6vw,118px)}
+.state h2 i{text-align:right;font-size:.9em}
+.state .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,8vw,130px);margin-top:clamp(50px,8vw,120px);align-items:center}
+.state .cols img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:38% 50%}
+.ink{font:300 clamp(24px,2.55vw,37px)/1.32 Ysabeau,sans-serif;margin:0 0 34px;max-width:27ch}
+.ink span{opacity:.2;transition:opacity .35s ease}
+.ink span.on{opacity:1}
+.state .small{color:var(--soft);max-width:46ch;margin:0 0 34px}
+
+/* buildings: each one fills the screen and slides over the last */
+.work{background:var(--night);color:#fff}
+.slide{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,26,.46) 0%,rgba(10,15,26,0) 28%,rgba(10,15,26,.1) 50%,rgba(10,15,26,.86) 100%)}
+.count{position:absolute;z-index:2;top:clamp(26px,5vh,54px);left:var(--pad);display:flex;align-items:center;gap:20px;font:400 13px/1 "Ysabeau Office",sans-serif;letter-spacing:.24em}
+.count::after{content:"";width:150px;height:1px;background:linear-gradient(90deg,#fff var(--at),rgba(255,255,255,.3) var(--at))}
+.slide .say{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(34px,6vh,60px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.slide h3{font-size:clamp(34px,6.6vw,100px);margin-top:16px;max-width:14ch}
+.slide .fig{text-align:right}
+.slide .fig b{display:block;font:200 clamp(40px,5.2vw,78px)/1 Ysabeau,sans-serif;margin-bottom:20px}
+.slide .sys{font-size:16px;color:#DDE3EC;margin:14px 0 0;max-width:52ch}
+
+/* the rest of the buildings */
+.more{padding:clamp(70px,10vw,140px) var(--pad)}
+.more .tag{color:var(--soft);margin-bottom:26px}
+.line{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 110px;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--rule);text-decoration:none;transition:transform .3s ease,color .3s ease}
+.line:last-of-type{border-bottom:1px solid var(--rule)}
+.line strong{font:300 clamp(23px,2.5vw,36px)/1.12 Ysabeau,sans-serif;text-transform:uppercase;letter-spacing:.012em}
+.line span{color:var(--soft);font-size:17px}
+.line em{font:300 clamp(23px,2.5vw,36px)/1 Ysabeau,sans-serif;font-style:normal;text-align:right}
+.line:hover{transform:translateX(14px);color:var(--blue)}
+
+/* figures */
+.figs{background:var(--night);color:#fff;padding:clamp(80px,11vw,150px) var(--pad)}
+.figs .lead{font:300 clamp(22px,2.3vw,32px)/1.36 Ysabeau,sans-serif;max-width:32ch;margin:0 auto clamp(56px,8vw,100px);text-align:center}
+.figs .tag{color:var(--sky)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.26)}
+.num{padding:44px 40px 10px 0;border-right:1px solid rgba(255,255,255,.26);margin-right:40px}
+.num:last-child{border:0;margin:0}
+.num b{display:block;font:200 clamp(50px,6.2vw,96px)/1 Ysabeau,sans-serif;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.5);margin-bottom:28px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.num b small{font-size:.36em;margin-left:.3em}
+.num p{color:#B8C0CC;font-size:17px;margin:12px 0 0;max-width:30ch}
+
+/* what we make */
+.make{padding:clamp(80px,11vw,150px) var(--pad)}
+.make .tag{color:var(--soft);margin-bottom:26px}
+.kind{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:baseline;padding:30px 0 32px;border-top:1px solid var(--rule)}
+.kind:last-of-type{border-bottom:1px solid var(--rule)}
+.kind h3{font-size:clamp(38px,6.4vw,96px)}
+.kind p{margin:0;color:var(--soft);max-width:48ch}
+.kind p b{color:var(--ink);font-weight:500}
+.who{margin-top:clamp(50px,7vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:30px;align-items:baseline}
+.who .tag{margin:0}
+.who p{margin:0;font:italic 200 clamp(24px,3vw,44px)/1.28 Ysabeau,sans-serif}
+
+/* a held photograph */
+.held{position:relative;min-height:86svh;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;background:var(--night)}
+.held img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.held::after{content:"";position:absolute;inset:0;background:rgba(10,15,26,.6)}
+.held p{position:relative;z-index:2;font:200 clamp(30px,4.8vw,70px)/1.12 Ysabeau,sans-serif;text-transform:uppercase;letter-spacing:.012em;max-width:17ch;margin:0;padding:60px var(--pad)}
+.held p i{text-transform:none;display:block;margin-top:.14em}
+
+/* enquiry */
+.send{padding:clamp(80px,11vw,150px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,130px);align-items:start}
+.send h2{font-size:clamp(38px,4.7vw,72px)}
+.send h2 i{font-size:.9em}
+.send .small{color:var(--soft);max-width:40ch;margin:30px 0 40px}
+.send .tel{display:block;font:200 clamp(36px,4.4vw,64px)/1 Ysabeau,sans-serif;text-decoration:none;margin-top:10px}
+.send .tel:hover{color:var(--blue)}
+form{display:grid;gap:26px}
+label{display:grid;gap:4px;font:400 13px/1.4 "Ysabeau Office",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+input,textarea{font:300 20px/1.4 "Ysabeau Office",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0 12px;width:100%;resize:vertical}
+input:focus,textarea:focus{outline:0;border-bottom:2px solid var(--blue);padding-bottom:11px}
+.drop{border:1px dashed var(--soft);padding:22px;text-align:center;color:var(--soft);font-size:17px}
+form button{appearance:none;justify-self:start;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:17px 34px;font:400 13px/1 "Ysabeau Office",sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .25s ease,border-color .25s ease}
+form button:hover{background:var(--blue);border-color:var(--blue)}
+.note{margin:0;min-height:1.5em;color:var(--soft);font-size:16px}
+
+footer{background:var(--night);color:#B8C0CC;padding:54px var(--pad) 64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:16px}
+footer .mark{color:#fff;display:inline-block;margin-bottom:22px}
+footer p{margin:0;max-width:62ch}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:var(--ink);padding:14px 22px;border-radius:999px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:9;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .nav a:not(.pill){display:none}
+  .open .say,.slide .say{grid-template-columns:1fr;gap:22px}
+  .open .go{justify-content:flex-start}
+  .open h1 i{padding-left:0}
+  .slide .fig{text-align:left;display:flex;align-items:center;gap:22px}
+  .slide .fig b{margin:0}
+  .slide .sys{display:none}
+  .count::after{width:90px}
+  .state .cols,.send,.who,footer{grid-template-columns:1fr}
+  .state h2 i{text-align:left}
+  .state .cols img{aspect-ratio:4/3}
+  .line{grid-template-columns:1fr auto;gap:4px 16px}
+  .line span{grid-column:1/3;grid-row:2;font-size:16px}
+  .three{grid-template-columns:1fr}
+  .num{border-right:0;margin:0;padding:36px 0 10px}
+  .kind{grid-template-columns:1fr;gap:12px;padding:24px 0 26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .open img{animation:none}
+  *{transition:none !important}
+  .ink span{opacity:1}
+}
+</style>
+</head>
+<body>
+<div style="background:#17201B;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:9px 20px;position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:2147483000"><span style="display:inline-flex;align-items:center;gap:8px"><svg style="height:12px;width:auto;color:#fff" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg> Design idea by Pete Owen Design. Not the live Bretton Architectural website.</span><a href="../index.html" style="color:#fff;font-weight:700">Back to the start</a></div>
+<div style="position:relative">
+<header class="head">
+  <a class="mark" href="#top" aria-label="Bretton Architectural, home">Bretton<span>Architectural</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#make">What we make</a>
+    <a href="#send">Send drawings</a>
+    <a class="pill" href="tel:01244661144">01244 661144</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="open">
+  <img src="files/edge-hill-tech-hub.jpg" alt="The Tech Hub at Edge Hill University at dusk, its curved glazed front lit from inside, seen through bare winter trees">
+  <div class="say">
+    <div>
+      <p class="tag">Aluminium windows, doors and curtain walling</p>
+      <h1>Drawn, made <i>and fitted by one firm.</i></h1>
+    </div>
+    <div class="go">
+      <a class="pill" href="#send">Send drawings</a>
+      <a class="pill" href="#work">Projects</a>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="about">
+  <h2>Family run <i>in Bretton since 1993.</i></h2>
+  <div class="cols">
+    <img src="files/factory.jpg" alt="The Bretton Architectural factory on Broughton Mills Road, with the company name on a sign above a wall of aluminium windows">
+    <div>
+      <p class="ink" id="ink">We design, manufacture and install aluminium windows, doors and curtain walling for commercial buildings in North Wales and the North West. Every stage is done in-house, from our own building near Chester.</p>
+      <p class="small">A glazing package often passes between a designer, a fabricator and a fitting gang. Ours stays with one firm, so the people who draw it can walk over and check a detail with the people who make it.</p>
+      <a class="pill dark" href="#send">Send drawings</a>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-label="Selected projects">
+  <article class="slide">
+    <img src="files/greenbank.jpg" alt="Greenbank student accommodation in Liverpool, clad in green and gold diamond panels with tall windows in white surrounds">
+    <div class="count" style="--at:25%">01 / 04</div>
+    <div class="say">
+      <div>
+        <p class="tag">Student accommodation, Liverpool, for ULCCO Special Projects</p>
+        <h3>Greenbank</h3>
+        <p class="sys">Technal MX curtain walling, FY windows and PY doors, supplied and installed.</p>
+      </div>
+      <div class="fig"><b>£1.2m</b><a class="pill" href="#" data-soon>View project</a></div>
+    </div>
+  </article>
+  <article class="slide">
+    <img src="files/liverpool-life-sciences.jpg" alt="Curved glazed front of the Liverpool Life Sciences Accelerator">
+    <div class="count" style="--at:50%">02 / 04</div>
+    <div class="say">
+      <div>
+        <p class="tag">Liverpool, for Vinci Construction</p>
+        <h3>Life Sciences Accelerator</h3>
+      </div>
+      <div class="fig"><b>£1.1m</b><a class="pill" href="#" data-soon>View project</a></div>
+    </div>
+  </article>
+  <article class="slide">
+    <img src="files/edge-hill-media.jpg" alt="Glass-fronted media building beside a lake at Edge Hill University">
+    <div class="count" style="--at:75%">03 / 04</div>
+    <div class="say">
+      <div>
+        <p class="tag">Ormskirk, for John Turner Construction</p>
+        <h3>Edge Hill Media Building</h3>
+      </div>
+      <div class="fig"><b>£600k</b><a class="pill" href="#" data-soon>View project</a></div>
+    </div>
+  </article>
+  <article class="slide">
+    <img src="files/southport-college.jpg" alt="Southport College at dusk with a tall glazed stair tower">
+    <div class="count" style="--at:100%">04 / 04</div>
+    <div class="say">
+      <div>
+        <p class="tag">Southport, for John Turner Construction</p>
+        <h3>Southport College</h3>
+        <p class="sys">Kawneer AA600 windows and 190 doors, with toggle curtain walling.</p>
+      </div>
+      <div class="fig"><b>£350k</b><a class="pill" href="#" data-soon>View project</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="more" aria-label="More projects">
+  <p class="tag">Also glazed by Bretton</p>
+  <a class="line" href="#" data-soon><strong>Edge Hill University, The Hub</strong><span>John Turner Construction, Ormskirk</span><em>£500k</em></a>
+  <a class="line" href="#" data-soon><strong>Edge Hill University, Tech Hub</strong><span>John Turner Construction, Ormskirk</span><em>£360k</em></a>
+  <a class="line" href="#" data-soon><strong>Liverpool University Management School</strong><span>ULCCO Special Projects, Liverpool</span><em>£250k</em></a>
+  <a class="line" href="#" data-soon><strong>Edge Hill University, Sports Centre</strong><span>John Turner Construction, Ormskirk</span><em>£175k</em></a>
+  <a class="line" href="#" data-soon><strong>Wales &amp; West Housing office</strong><span>Anwyl, Ewloe</span><em>£125k</em></a>
+</section>
+
+<section class="figs" aria-label="Bretton Architectural in figures">
+  <p class="lead">A family firm that takes on glazing packages of most sizes, and keeps every stage of them in its own hands.</p>
+  <div class="three">
+    <div class="num"><b data-to="1993">1993</b><p class="tag">Trading since</p><p>Family run from Broughton Mills Road, Bretton, near Chester.</p></div>
+    <div class="num"><b>£2.5<small>m</small></b><p class="tag">Size of job</p><p>We take on jobs from £20,000 up to £2.5 million.</p></div>
+    <div class="num"><b data-to="9" data-pad="2">09</b><p class="tag">Buildings on this page</p><p>Universities, colleges, student housing and offices.</p></div>
+  </div>
+</section>
+
+<section class="make" id="make">
+  <p class="tag">What we make</p>
+  <div class="kind"><h3>Windows</h3><p><b>Technal FY65</b>, in two styles from one system: a visible opening light or a minimal one. <b>Kawneer AA600</b> where the specification calls for it.</p></div>
+  <div class="kind"><h3>Doors</h3><p><b>Technal STII</b> commercial doors for high traffic entrances, up to three metres high. <b>Kawneer 190</b> doors, as fitted at Southport College.</p></div>
+  <div class="kind"><h3>Curtain walling</h3><p><b>Technal MY62</b> for large spans, up to 12 square metres of glass in one pane. <b>MX Visible Grid</b> for flat or faceted fronts. <b>MX Toggle</b>, where only the glass and a thin gasket show.</p></div>
+  <div class="who">
+    <p class="tag">Who we work for</p>
+    <p>Willmott Dixon, Vinci, ISG, Morgan Sindall, Galliford Try, John Turner Construction, Pochin and Anwyl.</p>
+  </div>
+</section>
+
+<section class="held" aria-label="Greenbank, Liverpool, in detail">
+  <img src="files/slide-2.jpg" alt="Close view of Greenbank in Liverpool: tall windows in white surrounds set in brick, dark glass and gold diamond panels" loading="lazy">
+  <p>The glass is what people see. <i>The frame is what we make.</i></p>
+</section>
+
+<section class="send" id="send">
+  <div>
+    <h2>Pricing a job? <i>Send the drawings.</i></h2>
+    <p class="small">Attach what you have: elevations, a window schedule, the specification. Our estimator will come back to you with questions or a price.</p>
+    <p class="tag">Or ring the office</p>
+    <a class="tel" href="tel:01244661144">01244 661144</a>
+  </div>
+  <form id="f" novalidate>
+    <label>Your name<input name="n" autocomplete="name"></label>
+    <label>Company<input name="c" autocomplete="organization"></label>
+    <label>Email or phone<input name="e"></label>
+    <label>The job, in a line<textarea name="j" rows="2"></textarea></label>
+    <div class="drop">Drop drawings here, or choose files</div>
+    <button type="submit">Send drawings</button>
+    <p class="note" id="note" role="status"></p>
+  </form>
+</section>
+</main>
+</div>
+
+<footer>
+  <div>
+    <a class="mark" href="#top">Bretton<span>Architectural</span></a>
+    <p>Broughton Mills Road, Bretton, Chester CH4 0DH<br>01244 661144 · info@brettonarchitectural.co.uk</p>
+  </div>
+  <p>Concept design by Pete Owen Design. Not the live Bretton Architectural website. Photographs are Bretton Architectural's own, from their current site, used here only to show the idea. Project details are from their website on 11 December 2026. The enquiry form is a mock-up and sends nothing.</p>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// the opening paragraph inks in, word by word, as it rises up the screen
+const ink=document.getElementById('ink');
+ink.innerHTML=ink.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ');
+const words=[...ink.children];
+const steps=Array.from({length:21},(_,i)=>i/20);
+new IntersectionObserver(([e])=>{
+  const done=calm?1:Math.min(1,e.intersectionRatio*1.15);
+  words.forEach((w,i)=>w.classList.toggle('on',i<done*words.length));
+},{threshold:steps,rootMargin:'0px 0px -14% 0px'}).observe(ink);
+
+// figures count up once, when they come into view
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  const el=e.target,to=+el.dataset.to,pad=+el.dataset.pad||0,from=to>100?to-40:0,t0=performance.now();
+  if(calm)return;
+  (function tick(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=String(v).padStart(pad,'0');if(k<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.6});
+document.querySelectorAll('[data-to]').forEach(b=>io.observe(b));
+
+const toast=document.getElementById('toast');let tm;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),2600)}
+document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('Project pages are not built in this concept.')}));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('note').textContent='This is a concept, so nothing has been sent.'});
+</script>
+</body>
+</html>
